@@ -1,0 +1,99 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      # کلید امضای ثابت تا نسخه‌های بعدی روی نسخه‌ی قبلی نصب شوند
+      - name: Signing key
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Debug"
+            git config user.name github-actions
+            git config user.email github-actions@users.noreply.github.com
+            git add debug.keystore
+            git commit -m "add debug key"
+            git push
+          fi
+      - name: Create Android project
+        run: |
+          mkdir -p app/src/main/assets app/src/main/java/ir/lab/science
+          cp index.html app/src/main/assets/
+          cat > mk.py <<'EOF'
+          import json,re
+          t=open('lessons.txt',encoding='utf-8-sig').read()
+          assert len(re.findall(r'(?m)^\s*فصل [۰-۹]+:',t))==15, 'lessons.txt must contain 15 chapters'
+          open('app/src/main/assets/lessons.js','w',encoding='utf-8').write('window.TXT='+json.dumps(t))
+          EOF
+          python3 mk.py
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          EOF
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' }
+          android {
+            namespace 'ir.lab.science'
+            compileSdk 34
+            defaultConfig {
+              applicationId 'ir.lab.science'
+              minSdk 23
+              targetSdk 34
+              versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+              versionName '1.0'
+            }
+            signingConfigs { debug { storeFile rootProject.file('debug.keystore') } }
+          }
+          EOF
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <application android:allowBackup="false" android:label="آزمایشگاه علوم" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|uiMode">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+          cat > app/src/main/java/ir/lab/science/MainActivity.java <<'EOF'
+          package ir.lab.science;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.WebView;
+          public class MainActivity extends Activity {
+            private WebView web;
+            @Override protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              web = new WebView(this);
+              web.getSettings().setJavaScriptEnabled(true);
+              web.getSettings().setDomStorageEnabled(true);
+              setContentView(web);
+              web.loadUrl("file:///android_asset/index.html");
+            }
+            @Override public void onBackPressed() {
+              web.evaluateJavascript("window.goBack()", r -> { if (!"true".equals(r)) finish(); });
+            }
+          }
+          EOF
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: science-lab-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
