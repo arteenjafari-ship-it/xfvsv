@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایشگاه علوم هشتم</title>
+<style>
+:root{--bg:#eef4f5;--card:#fff;--ink:#14323a;--acc:#0b7a75;--ok:#1d7d3c;--no:#b3362c;--line:#c5d9dc}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2127;--card:#173039;--ink:#e3f1f2;--acc:#4fc3b8;--ok:#70d48d;--no:#ff9085;--line:#31505a;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
+main{max-width:640px;margin:auto;padding:14px}
+h1{font-size:1.4rem}h2{font-size:1.15rem;border-bottom:3px solid var(--acc)}h3{font-size:1rem;color:var(--acc);margin:16px 0 4px}
+section{background:var(--card);border-radius:10px;padding:4px 14px 14px;margin-bottom:14px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--acc);border-radius:8px;padding:6px 12px;margin:4px 0;cursor:pointer}
+.full{display:block;width:100%;text-align:right}
+button:disabled{opacity:.5}
+.ok{border-color:var(--ok);color:var(--ok);opacity:1!important}.no{border-color:var(--no);color:var(--no);opacity:1!important}
+svg{width:100%;max-height:170px;fill:var(--ink)}
+progress{width:100%;accent-color:var(--acc)}
+</style>
+</head>
+<body><main id="app"></main>
+<script src="lessons.js"></script>
+<script>
+// فصل‌های بعدی: یک شیء تازه با همین ساختار به آرایه اضافه شود
+const names=["مخلوط و جداسازی مواد","تغییرهای شیمیایی","درون اتم","تنظیم عصبی","حس و حرکت","تنظیم هورمونی","الفبای زیست‌فناوری","تولیدمثل","الکتریسیته","مغناطیس","کانی‌ها","سنگ‌ها","هوازدگی","نور","شکست نور"];
+const fig=(body,label)=>`<svg viewBox="0 0 320 130" role="img" aria-label="${label}">${body}</svg>`;
+const cup=(x,t,dots)=>`<path d="M${x} 15v80h100V15" fill="none" stroke="currentColor" style="stroke:var(--ink)" stroke-width="3"/><rect x="${x+2}" y="35" width="96" height="58" fill="#4aa8d8" opacity=".35"/>${dots}<text x="${x+50}" y="118" text-anchor="middle">${t}</text>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4"/>`;
+const ch1={
+lesson:`
+<h3>ماده‌ی خالص و مخلوط</h3><p><b>ماده‌ی خالص</b> فقط از یک نوع ماده است، مانند آب مقطر، اکسیژن و مس. <b>مخلوط</b> از چند ماده ساخته شده که هرکدام خاصیت خود را تا حد زیادی حفظ می‌کنند.</p>
+<h3>همگن، ناهمگن و تعلیقه</h3><p>مخلوط <b>همگن</b> یا محلول یکنواخت است: آب‌نمک، هوا و برنج (آلیاژ مس و روی). مخلوط <b>ناهمگن</b> یکنواخت نیست: آب و شن. در <b>تعلیقه</b> ذره‌های جامد در مایع پراکنده‌اند و به‌مرور ته‌نشین می‌شوند: دوغ و آب گل‌آلود.</p>
+${fig(cup(30,"تعلیقه",[50,70,90,110].map((x,i)=>dot(x,86-i%2*6)).join(""))+cup(190,"محلول",[[210,45],[250,55],[275,80],[220,75],[245,85],[270,45]].map(p=>dot(...p)).join("")),"مقایسه‌ی محلول و تعلیقه")}
+<h3>محلول</h3><p>محلول از <b>حلال</b> و <b>حل‌شونده</b> ساخته می‌شود. حلال معمولاً جزء بیشتر است. در آب‌نمک، آب حلال و نمک حل‌شونده است.</p>
+<h3>انحلال‌پذیری</h3><p>بیشترین مقدار حل‌شونده که در <b>۱۰۰ گرم آب</b> در دمای معین حل می‌شود. محلول <b>سیرشده</b> دیگر حل‌شونده نمی‌پذیرد. گرما انحلال‌پذیری بیشتر جامدها را زیاد و انحلال‌پذیری گازها را کم می‌کند. هم زدن فقط سرعت حل شدن را بیشتر می‌کند، نه مقدار نهایی را.</p>
+<h3>اسید و باز</h3><p>در دمای معمولی pH کمتر از ۷ اسیدی، ۷ خنثی و بیشتر از ۷ بازی است. <b>شناساگر</b> با تغییر رنگ آن را نشان می‌دهد.</p>
+<div style="height:16px;border-radius:8px;background:linear-gradient(to left,#d33,#e93,#3a5,#36c,#639)"></div><div style="display:flex;justify-content:space-between"><span>۰ اسیدی</span><span>۷ خنثی</span><span>۱۴ بازی</span></div>
+<small>رنگ‌ها نمونه‌ی شناساگر عمومی است.</small>
+<h3>روش‌های جداسازی</h3><ul>
+<li><b>صافی:</b> تفاوت اندازه‌ی ذره‌ها</li><li><b>تبلور و تبخیر:</b> جدا کردن جامد حل‌شده</li><li><b>تقطیر:</b> تفاوت نقطه‌ی جوش</li><li><b>قیف جداکننده:</b> دو مایع حل‌نشدنی با چگالی متفاوت</li><li><b>کروماتوگرافی:</b> تفاوت سرعت حرکت روی کاغذ</li><li><b>سانتریفیوژ:</b> چرخش سریع و تفاوت چگالی</li></ul>
+${fig(`<path d="M110 20h100l-42 50v35h-16V70z" fill="none" style="stroke:var(--ink)" stroke-width="3"/><path d="M123 30h74l-37 38z" fill="#b98a4a" opacity=".6"/><text x="250" y="40">کاغذ صافی</text><text x="160" y="125" text-anchor="middle">مایع صاف‌شده</text>`,"قیف و کاغذ صافی")}`,
+summary:["خالص: یک نوع ماده؛ مخلوط: چند ماده","محلول همگن است؛ تعلیقه ته‌نشین می‌شود","گرما: انحلال بیشتر جامدها زیاد، گازها کم","pH: کمتر از ۷ اسید، ۷ خنثی، بیشتر باز","روش جداسازی بر پایه‌ی تفاوت خاصیت‌ها انتخاب می‌شود"],
+// [سؤال، گزینه‌ها، شماره‌ی درست از صفر، پاسخ تشریحی، تیزهوشانی]
+q:[
+["کدام ماده خالص است؟",["هوا","مس","دوغ","آب‌نمک"],1,"مس فقط از یک نوع ماده است؛ بقیه مخلوط‌اند."],
+["کدام تعلیقه است؟",["آب گل‌آلود","آب مقطر","اکسیژن","آب‌نمک"],0,"ذره‌های گل به‌مرور ته‌نشین می‌شوند."],
+["برای جدا کردن آب و روغن چه مناسب است؟",["صافی","قیف جداکننده","آهنربا","کروماتوگرافی"],1,"دو مایع حل‌نشدنی با چگالی متفاوت‌اند."],
+["محلولی با pH برابر ۳ چگونه است؟",["بازی","خنثی","اسیدی","سیرشده"],2,"pH کمتر از ۷ یعنی اسیدی."],
+["هم زدن چه اثری بر حل شدن شکر دارد؟",["انحلال‌پذیری را زیاد می‌کند","سرعت حل شدن را زیاد می‌کند","اثری ندارد","شکر را تبخیر می‌کند"],1,"هم زدن فقط سرعت را بیشتر می‌کند."],
+["انحلال‌پذیری نمکی ۳۶ گرم در ۱۰۰ گرم آب است. ۱۰۰ گرم از این نمک را در ۲۵۰ گرم آب می‌ریزیم. چند گرم حل‌نشده می‌ماند؟",["۱۰","۶۴","۰","۳۶"],0,"در ۲۵۰ گرم آب حداکثر ۳۶×۲٫۵=۹۰ گرم حل می‌شود؛ ۱۰ گرم می‌ماند.",1],
+["۲۰۰ گرم محلول ۱۰٪ جرمی نمک داریم. با تبخیر ۱۰۰ گرم آب (بدون رسوب) درصد جرمی چند می‌شود؟",["۵٪","۱۰٪","۲۰٪","۳۰٪"],2,"نمک ۲۰ گرم می‌ماند و جرم محلول ۱۰۰ گرم می‌شود: ۲۰٪.",1],
+["درِ نوشابه‌ی گازدار گرم و سرد را باز می‌کنیم. چرا از نوشابه‌ی گرم گاز بیشتری خارج می‌شود؟",["گرما انحلال‌پذیری گاز را کم می‌کند","گرما انحلال‌پذیری گاز را زیاد می‌کند","نوشابه‌ی گرم قند ندارد","گاز سرد سبک‌تر است"],0,"در دمای بالاتر گاز کمتری می‌تواند حل‌شده بماند.",1]]};
+
+let save={done:{}};try{save=JSON.parse(localStorage.getItem("lab"))||save}catch(e){}
+const store=()=>{try{localStorage.setItem("lab",JSON.stringify(save))}catch(e){}};
+const app=document.getElementById("app"),fa=n=>n.toLocaleString("fa-IR");
+let open=false;
+const steps=["آهنربا","افزودن آب و هم زدن","صافی","تبخیر"];
+const msg=["ظرف پر از نمک، شن و براده‌ی آهن است.","براده‌ی آهن جذب آهنربا شد و جدا شد.","نمک در آب حل شد؛ شن حل نشد.","شن روی کاغذ صافی ماند و آب‌نمک گذشت.","آب بخار شد و نمک باقی ماند. هر سه ماده جدا شدند!"];
+function sim(step=0,err=""){
+const grains=(c,y,show)=>show?[0,1,2,3,4,5,6].map(i=>`<circle cx="${118+i*14}" cy="${y-i%2*7}" r="5" fill="${c}"/>`).join(""):"";
+const water=step==2||step==3;
+document.getElementById("sim").innerHTML=fig(`<path d="M100 20v90h120V20" fill="none" style="stroke:var(--ink)" stroke-width="3"/>${water?'<rect x="102" y="45" width="116" height="63" fill="#4aa8d8" opacity=".35"/>':""}${grains("#777",82,step<1)}${grains("#c9a15b",102,step<3)}${grains(step==4?"#fff":"#ddd",93,step<2||step==4)}${step>0?'<text x="50" y="50" text-anchor="middle">آهن جدا شد</text>':""}${step>2?'<text x="270" y="80" text-anchor="middle">شن جدا شد</text>':""}`,"ظرف آزمایش")
++`<p class="${err?"no":""}">${err||msg[step]}</p>`+[2,0,3,1].map(i=>`<button onclick="pick(${i},${step})" ${i<step?"disabled":""}>${steps[i]}</button> `).join("")+`<button onclick="sim()">از اول</button>`}
+function pick(i,step){
+if(i==step)return sim(step+1);
+sim(step,["اول ماده‌ای را جدا کن که خاصیت مغناطیسی دارد.","برای جدا کردن نمک از شن، اول باید یکی از آن‌ها حل شود.","اگر الان تبخیر کنی، نمک و شن دوباره با هم می‌مانند."][step==3?2:step>1?2:step])}
+function quiz(){
+const box=document.getElementById("quiz");
+ch1.q.forEach(([t,o,a,why,hard],n)=>{
+const d=document.createElement("div");
+d.innerHTML=`<h3>${fa(n+1)}. ${hard?"(تیزهوشانی) ":""}${t}</h3>${o.map(x=>`<button class="full">${x}</button>`).join("")}<p hidden></p>`;
+const bs=d.querySelectorAll("button"),p=d.querySelector("p");
+bs.forEach((b,i)=>b.onclick=()=>{
+bs.forEach(x=>x.disabled=true);bs[a].className="full ok";
+if(i!=a){b.className="full no";delete save.done[n]}else save.done[n]=1;
+store();p.hidden=false;p.textContent=(i==a?"درست! ":"نادرست. ")+why});
+box.appendChild(d)})}
+const L={};let cur=0;
+(window.TXT||"").split("\n").forEach(l=>{l=l.trim();const m=l.match(/^فصل ([۰-۹]+):/);
+if(m){cur=+m[1].replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));L[cur]=[]}else if(cur&&l[0]=="•"&&!l.includes("شبیه‌سازی"))L[cur].push(l.slice(1).trim())});
+// [عنوان آزمایش، نوع نمایش، [[دکمه، مقدار، مشاهده]]]
+const X={
+2:["شمع زیر ظرف","c",[["ظرف کوچک",3,"اکسیژن کم است و شمع زود خاموش می‌شود."],["ظرف بزرگ",9,"اکسیژن بیشتر است و شمع دیرتر خاموش می‌شود."]]],
+3:["ساخت اتم","a",[["هیدروژن",[1,0,1],"یک پروتون و یک الکترون؛ خنثی."],["دوتریم",[1,1,1],"ایزوتوپ هیدروژن با یک نوترون."],["یون لیتیم",[3,4,2],"یک الکترون کمتر؛ یون مثبت."],["یون فلوئور",[9,10,10],"یک الکترون بیشتر؛ یون منفی."]]],
+4:["انعکاس و پاسخ ارادی","g",[["انعکاس",15,"پاسخ سریع؛ مرکز آن در این مثال نخاع است."],["پاسخ ارادی",55,"پیام به مغز می‌رود و پاسخ دیرتر است. (زمان‌ها نمایشی است)"]]],
+5:["طول ماهیچه‌ی دوسر","g",[["خم کردن آرنج",35,"دوسر منقبض و کوتاه می‌شود؛ سه‌سر در استراحت است."],["باز کردن آرنج",85,"سه‌سر منقبض می‌شود و دوسر کشیده می‌شود."]]],
+6:["قند خون","g",[["بعد از غذا",85,"قند خون بالا می‌رود."],["اثر انسولین",45,"قند خون کم می‌شود."],["ناشتای طولانی",25,"گلوکاگون قند خون را بالا می‌برد. (نمودار نمایشی است)"]]],
+7:["انسولین‌سازی باکتری","g",[["باکتری بدون ژن",0,"انسولین انسانی ساخته نمی‌شود."],["باکتری با ژن انسولین",80,"باکتری انسولین انسانی می‌سازد."]]],
+8:["فعالیت مخمر","b",[["آب سرد",[4,"#e8d9a0"],"مخمر کم‌فعال است و گاز کمی آزاد می‌شود."],["آب ولرم و شکر",[40,"#e8d9a0"],"مخمر فعال است، گاز آزاد می‌کند و می‌تواند جوانه بزند."]]],
+9:["مدار سری و موازی","l",[["سری",.35,"ولتاژ تقسیم می‌شود و لامپ‌ها کم‌نورترند."],["موازی",1,"هر شاخه ولتاژ کامل دارد و لامپ‌ها پرنورترند."]]],
+10:["آهنربای الکتریکی","m",[["۱۰ دور سیم",5,"گیره‌های کمی جذب می‌شوند."],["۵۰ دور سیم",25,"میدان قوی‌تر است و گیره‌های بیشتری جذب می‌شوند."]]],
+11:["آزمون اسید","b",[["کوارتز",[0,"#dfeee8"],"جوششی دیده نمی‌شود."],["کلسیت",[60,"#dfeee8"],"می‌جوشد و گاز کربن دی‌اکسید آزاد می‌شود."]]],
+12:["سرعت سرد شدن و اندازه‌ی بلور","s",[["سرد شدن کند",22,"بلورهای درشت، مانند گرانیت."],["سرد شدن سریع",7,"بلورهای ریز، مانند بازالت."]]],
+13:["شیب و فرسایش","b",[["شیب کم",[0,"#c9e4ee"],"آب خاک کمی جابه‌جا می‌کند و زلال‌تر است."],["شیب زیاد",[0,"#8a6a45"],"آب تندتر است، خاک بیشتری می‌برد و گل‌آلود می‌شود."]]],
+14:["بازتاب از آینه‌ی تخت","r",[["تابش ۳۰ درجه",[30,30,1],"زاویه‌ی بازتاب هم ۳۰ درجه است."],["تابش ۶۰ درجه",[60,60,1],"زاویه‌ی بازتاب هم ۶۰ درجه است."]]],
+15:["شکست نور","r",[["هوا به شیشه",[45,28,0],"پرتو به خط عمود نزدیک می‌شود."],["شیشه به هوا",[28,45,0],"پرتو از خط عمود دور می‌شود."],["تابش عمود",[0,0,0],"پرتو خم نمی‌شود."]]]};
+let raf=0;
+function lab(i){const[title,type,o]=X[i],box=document.getElementById("sim");
+box.innerHTML='<canvas style="width:100%;aspect-ratio:8/5;border-radius:8px"></canvas><p>یکی از حالت‌ها را انتخاب کن.</p>'+o.map((x,k)=>`<button data-k="${k}">${x[0]}</button> `).join("");
+const cv=box.querySelector("canvas"),g=cv.getContext("2d"),r=Math.max(devicePixelRatio||1,2);
+let v=null,t0=0;
+box.querySelectorAll("button").forEach(b=>b.onclick=()=>{v=o[b.dataset.k][1];t0=performance.now();box.querySelector("p").textContent=o[b.dataset.k][2]});
+const C=(x,y,s,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,s,0,7);g.fill()},R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},
+P=(p,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();p.forEach((q,n)=>n?g.lineTo(...q):g.moveTo(...q));g.stroke()};
+cancelAnimationFrame(raf);
+(function draw(now){if(!cv.isConnected)return;
+const W=cv.clientWidth*r;if(cv.width!=W){cv.width=W;cv.height=W*5/8}
+g.setTransform(W/400,0,0,W/400,0,0);
+let G=g.createLinearGradient(0,0,0,250);G.addColorStop(0,"#22343c");G.addColorStop(1,"#48616a");R(0,0,400,250,G);
+R(0,205,400,45,"#7a5232");R(0,205,400,5,"#a9784c");
+const s=(now-t0)/1000,on=v!==null;
+if(type=="b"){const[n,col]=on?v:[0,"#cfe6ef"];g.globalAlpha=.75;R(142,100,116,105,col);g.globalAlpha=1;
+for(let k=0;k<n;k++)C(150+(k*37)%100,200-(s*40+k*23)%95,2+k%3,"#ffffffaa");
+P([[135,55],[142,65],[142,205],[258,205],[258,65],[265,55]],"#e8fbff",3);P([[150,75],[150,190]],"#ffffff66",5)}
+if(type=="c"){const big=on&&v>5,w=big?190:100,h=big?170:105;R(188,160,24,45,"#eee3c8");
+if(!on||s<v){const f=18+Math.sin(now/80)*3;C(200,150,f*1.6,"#ffb34733");g.fillStyle="#ffb020";g.beginPath();g.ellipse(200,148,7,f*.7,0,0,7);g.fill();C(200,153,4,"#fff6c0")}else for(let k=0;k<5;k++)C(200+Math.sin(k+s*2)*8,150-(k*15+s*20)%70,4,"#cccccc55");
+if(on){P([[200-w/2,205],[200-w/2,205-h],[200+w/2,205-h],[200+w/2,205]],"#d8f6ff",3);P([[210-w/2,215-h],[210-w/2,190]],"#ffffff55",6)}}
+if(type=="a"&&on){const[p,n,e]=v;for(let k=0;k<p+n;k++){const a=k*2.4,d=6*Math.sqrt(k);C(200+d*Math.cos(a),115+d*Math.sin(a),7,k<p?"#e5534b":"#b9c3c7")}
+for(let k=0;k<e;k++){const out=k>1,d=out?85:52,a=s+k*6.283/(out?e-2:Math.min(e,2));g.strokeStyle="#ffffff33";g.lineWidth=1;g.beginPath();g.arc(200,115,d,0,7);g.stroke();C(200+d*Math.cos(a),115+d*Math.sin(a),6,"#55c7ff")}}
+if(type=="g"){R(160,35,80,170,"#e8fbff22");const h=on?v*1.7*Math.min(s,1):0;R(160,205-h,80,h,"#4fc3b8");P([[160,35],[160,205],[240,205],[240,35]],"#fff",2)}
+if(type=="l"){P([[90,190],[90,80],[310,80],[310,190],[90,190]],"#d98b4a",4);R(170,175,60,30,"#333");R(230,182,7,16,"#ccc");
+for(const x of[150,250]){if(on)C(x,80,45*v,"#ffe06655");C(x,80,18,on?`rgba(255,220,70,${v})`:"#aab");P([[x-8,86],[x,72],[x+8,86]],"#633",2)}}
+if(type=="m"){R(110,85,180,24,"#8a8f94");for(let x=135;x<270;x+=on&&v<10?24:10)P([[x,80],[x+6,115]],"#d9782f",4);
+for(let k=0;k<(on?v:0);k++){const x=(k%2?115:285)+(k%5-2)*6,y=115+Math.floor(k/5)*13;P([[x,y],[x+4,y+12],[x+9,y+2]],"#dde",2)}}
+if(type=="s"){R(100,60,200,145,"#6d6560");if(on){const cols=["#e9d5c8","#444","#c98f86","#f4f1ea"];for(let y=60,n=0;y<200;y+=v)for(let x=100;x<300-v/2;x+=v)C(x+v/2,y+v/2,v*.45,cols[(n++*7)%4])}}
+if(type=="r"&&on){const[a,b,m]=v,q=Math.PI/180;R(40,125,320,m?8:80,m?"#cfd8dc":"#7fd0ff55");P([[200,25],[200,205]],"#ffffff66",1);
+P([[200-110*Math.sin(a*q),125-110*Math.cos(a*q)],[200,125]],"#ff4d4d",4);P([[200,125],[200+(m?110:80)*Math.sin(b*q),125+(m?-110:80)*Math.cos(b*q)]],"#ff4d4d",4)}
+raf=requestAnimationFrame(draw)})(0)}
+function home(){open=false;cancelAnimationFrame(raf);scrollTo(0,0);
+app.innerHTML='<h1>آزمایشگاه مجازی علوم هشتم</h1><button class="full" onclick="chat()">🤖 دستیار هوشمند علوم</button>'+names.map((t,i)=>`<button class="full" onclick="chapter(${i+1})">${fa(i+1)}. ${t}</button>`).join("")}
+function chapter(i){open=true;scrollTo(0,0);
+app.innerHTML=`<button onclick="home()">بازگشت به فهرست</button><h1>فصل ${fa(i)}: ${names[i-1]}</h1>
+<section><h2>درس‌نامه</h2>${i==1?ch1.lesson:"<ul>"+(L[i]||["متن این فصل در lessons.txt پیدا نشد."]).map(x=>`<li>${x}</li>`).join("")+"</ul>"}</section>
+<section><h2>آزمایش: ${i==1?"جداسازی نمک، شن و آهن":X[i][0]}</h2><div id="sim"></div></section>`+(i==1?`<section><h2>خلاصه</h2><ul>${ch1.summary.map(s=>`<li>${s}</li>`).join("")}</ul></section><section><h2>سؤال‌ها</h2><div id="quiz"></div></section>`:"");
+if(i==1){sim();quiz()}else lab(i)}
+const hist=[];
+function chat(){open=true;cancelAnimationFrame(raf);scrollTo(0,0);
+app.innerHTML=`<button onclick="home()">بازگشت</button><h1>دستیار علوم</h1><p>کلید API خودت را وارد کن (فقط روی همین گوشی ذخیره می‌شود). پاسخ‌ها ممکن است خطا داشته باشند.</p><input id="key" type="password" placeholder="sk-ant-..." dir="ltr" style="width:100%;box-sizing:border-box"><section id="log"></section><textarea id="ask" rows="3" style="width:100%;box-sizing:border-box;font:inherit" placeholder="سؤالت را بنویس"></textarea><button id="send">بپرس</button>`;
+const $=id=>document.getElementById(id),show=()=>{$("log").textContent="";hist.forEach(m=>{const p=document.createElement("p");p.style.whiteSpace="pre-wrap";p.textContent=(m.role=="user"?"تو: ":"دستیار: ")+m.content;$("log").appendChild(p)})};
+try{$("key").value=localStorage.getItem("key")||""}catch(e){}show();
+$("send").onclick=async()=>{const q=$("ask").value.trim(),key=$("key").value.trim(),btn=$("send");if(!q||!key)return;
+try{localStorage.setItem("key",key)}catch(e){}
+hist.push({role:"user",content:q});show();btn.disabled=true;btn.textContent="در حال فکر کردن…";
+try{const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-6",max_tokens:2000,system:"تو معلم علوم هشتم برای دانش‌آموز نوجوان هستی. فارسی، دقیق، مرحله‌به‌مرحله و متناسب سن پاسخ بده. اگر مطمئن نیستی بگو. آزمایش خطرناک را فقط با نظارت معلم پیشنهاد کن. موضوع‌های درس: "+JSON.stringify(L),messages:hist})});
+const d=await res.json();if(!res.ok)throw new Error(d.error?.message||res.status);
+hist.push({role:"assistant",content:d.content.filter(c=>c.type=="text").map(c=>c.text).join("")||"پاسخی دریافت نشد."});$("ask").value="";show()}
+catch(e){hist.pop();show();$("log").append("ارسال نشد. اینترنت و کلید را بررسی کن: "+e.message)}
+btn.disabled=false;btn.textContent="بپرس"}}
+window.goBack=()=>open?(home(),true):false;
+home();
+</script>
+</body>
+</html>
